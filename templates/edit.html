@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-lg">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6">Edit Website</h1>
+        <form action="{{ url_for('update_site', site_id=site['id']) }}" method="post" enctype="multipart/form-data" class="space-y-4">
+            <input type="hidden" name="existing_key_file" value="{{ site['google_key_file'] or '' }}">
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-600">Nama Website</label>
+                <input type="text" name="name" id="name" value="{{ site['name'] }}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label for="host" class="block text-sm font-medium text-gray-600">Host (e.g., www.domain.com)</label>
+                <input type="text" name="host" id="host" value="{{ site['host'] }}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label for="sitemap_url" class="block text-sm font-medium text-gray-600">URL Sitemap</label>
+                <input type="text" name="sitemap_url" id="sitemap_url" value="{{ site['sitemap_url'] }}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label for="api_key" class="block text-sm font-medium text-gray-600">API Key IndexNow</label>
+                <input type="text" name="api_key" id="api_key" value="{{ site['api_key'] }}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label for="google_key_file" class="block text-sm font-medium text-gray-600">
+                    Ganti File Kunci Google (.json) <span class="text-gray-400 font-normal">(Opsional)</span>
+                </label>
+                <p class="text-xs text-gray-500 mb-1">File saat ini: <span class="font-semibold">{{ site['google_key_file'] or 'Tidak ada' }}</span></p>
+                <input type="file" name="google_key_file" id="google_key_file" accept=".json" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            </div>
+            <div class="flex items-center gap-4 pt-2">
+                <button type="submit" class="bg-blue-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300">Simpan Perubahan</button>
+                <a href="{{ url_for('index') }}" class="text-gray-600 hover:text-gray-800">Batal</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
